@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#03051B"/>
+      <stop offset=".56" stop-color="#02020F"/>
+      <stop offset="1" stop-color="#000006"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientTransform="matrix(0 450 -650 0 800 570)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2520FF" stop-opacity=".42"/>
+      <stop offset=".48" stop-color="#1213A4" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#05051D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(0 255 -270 0 800 575)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#02020D" stop-opacity=".05"/>
+      <stop offset=".78" stop-color="#09092B" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#3430FF" stop-opacity=".24"/>
+    </radialGradient>
+    <filter id="bloom" x="280" y="50" width="1040" height="920" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="glow" x="380" y="170" width="840" height="780" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="11" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.18 0 0 0 0 0.12 0 0 0 0 1 0 0 0 1 0" result="violet"/>
+      <feMerge><feMergeNode in="violet"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="crisp" x="380" y="170" width="840" height="780" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".45" fill="#8C8CFF" fill-opacity=".16"/>
+      <circle cx="4" cy="3" r=".35" fill="#8C8CFF" fill-opacity=".1"/>
+    </pattern>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#aura)" d="M0 0h1600v900H0z"/>
+  <ellipse cx="800" cy="575" rx="330" ry="300" fill="url(#core)" filter="url(#bloom)"/>
+  <g opacity=".8" filter="url(#bloom)" stroke="#2926FF" stroke-linecap="round">
+    <path stroke-width="54" d="M595 589c-14-155 82-284 218-288 149-5 232 110 207 251-24 137-119 226-244 201-127-24-216-102-206-224 10-119 115-211 240-210 135 1 219 92 224 218 5 130-72 237-206 251-126 13-220-71-233-199"/>
+    <path stroke-width="24" d="M610 561c11-139 102-243 221-245 122-2 199 93 190 210-9 124-91 221-213 224-119 3-206-71-205-185 1-124 98-223 225-221 116 2 199 87 209 198"/>
+  </g>
+  <g opacity=".9" filter="url(#glow)" stroke-linecap="round">
+    <path stroke="#756DFF" stroke-width="13" d="M594 576c4-137 86-265 218-278 130-13 225 94 214 221-11 131-101 239-236 235-127-4-211-87-201-206 10-121 112-218 238-211 119 7 205 96 205 213"/>
+    <path stroke="#B6B1FF" stroke-width="8" d="M616 577c-2-121 78-222 191-231 112-9 190 74 187 187-3 110-79 205-188 209-108 4-189-61-192-166-4-111 80-202 187-205 105-3 184 73 193 175"/>
+    <path stroke="#5C50FF" stroke-width="16" d="M575 584c4 114 93 205 210 226 127 23 239-50 256-180 17-127-51-240-177-260-115-18-217 46-242 156"/>
+  </g>
+  <g filter="url(#crisp)" stroke-linecap="round">
+    <path stroke="#F4F2FF" stroke-width="6" d="M626 569c5-99 75-177 171-186 101-9 174 62 176 160 3 102-67 184-166 191-102 7-178-50-184-145-7-98 61-179 157-190 98-11 178 51 190 146"/>
+    <path stroke="#FFFFFF" stroke-opacity=".85" stroke-width="3" d="M643 598c-11-105 59-191 158-206 95-14 175 40 190 132"/>
+  </g>
+  <path fill="url(#grain)" opacity=".28" d="M0 0h1600v900H0z"/>
+</svg>

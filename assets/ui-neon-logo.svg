@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="14" y1="12" x2="105" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22264D"/>
+      <stop offset=".55" stop-color="#11152E"/>
+      <stop offset="1" stop-color="#292048"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="17" y1="22" x2="105" y2="98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A8F7FF"/>
+      <stop offset=".35" stop-color="#44DFFF"/>
+      <stop offset=".68" stop-color="#A6A6FF"/>
+      <stop offset="1" stop-color="#DA67FF"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="35" y1="34" x2="71" y2="93" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9FFFFF"/>
+      <stop offset=".45" stop-color="#19F0E7"/>
+      <stop offset="1" stop-color="#38AFFF"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="82" y1="34" x2="99" y2="94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2D5FF"/>
+      <stop offset=".45" stop-color="#D86BFF"/>
+      <stop offset="1" stop-color="#704BFF"/>
+    </linearGradient>
+    <filter id="bloom" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft-glow" x="-80%" y="-60%" width="260%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="30" fill="#080B1B"/>
+  <rect x="10" y="10" width="100" height="100" rx="27" fill="url(#panel)" stroke="url(#rim)" stroke-width="3" filter="url(#bloom)"/>
+  <rect x="13" y="13" width="94" height="94" rx="24" stroke="#FFFFFF" stroke-opacity=".52" stroke-width="1.2"/>
+  <path d="M33 36V66C33 83 41 92 54 92C67 92 75 83 75 66V36" stroke="#23E8FF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" opacity=".72" filter="url(#soft-glow)"/>
+  <path d="M33 36V66C33 83 41 92 54 92C67 92 75 83 75 66V36" stroke="url(#cyan)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#bloom)"/>
+  <path d="M33 36V66C33 83 41 92 54 92C67 92 75 83 75 66V36" stroke="#E8FFFF" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="86" y="36" width="14" height="56" rx="6" fill="url(#violet)" stroke="#F8ECFF" stroke-width="2.5" filter="url(#bloom)"/>
+  <path d="M89 41V83" stroke="#FFFFFF" stroke-opacity=".65" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M20 28C26 18 38 15 52 15" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="91" cy="23" r="1.5" fill="#FFFFFF"/>
+</svg>
