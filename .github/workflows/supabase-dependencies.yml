@@ -1,1 +1,41 @@
-Fix YAML on GitHub
+name: Supabase dependencies
+
+on:
+  push:
+    branches: [Authentication-branch]
+    paths:
+      - '.github/workflows/supabase-dependencies.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Supabase
+        run: npm install --save-exact @supabase/supabase-js
+
+      - name: Verify dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supabase-dependency-files
+          path: |
+            package.json
+            package-lock.json
+          retention-days: 1
+
