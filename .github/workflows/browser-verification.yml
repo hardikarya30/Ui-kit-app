@@ -1,0 +1,22 @@
+name: UI Kit interactive browser verification
+on:
+  push:
+    branches: ['qa/interactive-buttons']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interactive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build:css
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
