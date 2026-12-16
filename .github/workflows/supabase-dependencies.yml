@@ -5,6 +5,9 @@ on:
     branches: [Authentication-branch]
     paths:
       - '.github/workflows/supabase-dependencies.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'server.js'
   workflow_dispatch:
 
 permissions:
@@ -17,16 +20,20 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Install Supabase
-        run: npm install --save-exact @supabase/supabase-js
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
 
-      - name: Verify dependencies
-        run: npm ci
+      - name: Verify Supabase dependency
+        run: |
+          npm ls @supabase/supabase-js --depth=0
+          node -e "if (typeof require('@supabase/supabase-js').createClient !== 'function') process.exit(1)"
 
       - name: Run tests
         run: npm test
@@ -37,5 +44,5 @@ jobs:
           path: |
             package.json
             package-lock.json
+          if-no-files-found: error
           retention-days: 1
-
