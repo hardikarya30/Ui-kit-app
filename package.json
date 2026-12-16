@@ -5,7 +5,7 @@
   "description": "UI kit app for design systems",
   "scripts": {
     "start": "node server.js",
-    "test": "node --check server.js",
+    "test": "node --check server.js && node --check assets/auth.js",
     "test:browser": "playwright test",
     "build:css": "tailwindcss -c tailwind.config.cjs -i src/tailwind.css -o assets/tailwind.css --minify"
   },
