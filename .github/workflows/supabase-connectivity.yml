@@ -1,0 +1,24 @@
+name: Supabase connectivity
+on:
+  push:
+    branches: [Authentication-branch]
+    paths: ['.github/workflows/supabase-connectivity.yml', 'assets/auth-config.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  connectivity:
+    if: github.ref == 'refs/heads/Authentication-branch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      HOST: ajbfxibifegkhxltodna.supabase.co
+    steps:
+      - name: DNS resolution
+        run: getent ahosts "$HOST"
+      - name: HTTPS and TLS certificate validation
+        run: curl --silent --show-error --fail --connect-timeout 10 --max-time 20 "https://$HOST/auth/v1/health"
+      - name: Authentication settings endpoint
+        run: |
+          curl --silent --show-error --fail --connect-timeout 10 --max-time 20 -H 'apikey: sb_publishable_4rp2kiyYPIS4llvi12JK6A_w5wAYy2Z' "https://$HOST/auth/v1/settings" -o /tmp/auth-settings.json
+          jq -e 'type == "object" and has("external")' /tmp/auth-settings.json
