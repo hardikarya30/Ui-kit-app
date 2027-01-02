@@ -267,8 +267,7 @@ struct ColorLibraryPage: View {
         PageScroll {
             PageHeader(eyebrow: "Foundations", title: "RGB colors", subtitle: "Select a swatch to copy its hex value.")
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: 14)], spacing: 14) {
-                ForEach(Array(DesignSystem.colors.enumerated()), id: \.offset) { entry in
-                    let item = entry.element
+                ForEach(DesignSystem.colors, id: \.name) { item in
                     Button { Clipboard.copy(item.hex) } label: {
                         SurfaceCard {
                             RoundedRectangle(cornerRadius: 12)
