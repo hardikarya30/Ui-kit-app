@@ -9,7 +9,7 @@ struct PlaygroundPage: View {
     @State private var codeLanguage = "HTML"
 
     private let languages = ["HTML", "Tailwind CSS", "JavaScript"]
-    private let devices = ["Mobile", "Tablet", "Desktop"]
+    private let devices = ["Mobile", "Tablet", "Desktop", "Mac"]
 
     private var code: String {
         switch codeLanguage {
@@ -22,72 +22,103 @@ struct PlaygroundPage: View {
         }
     }
 
+    private var previewWidth: CGFloat {
+        switch device {
+        case "Mobile": 390
+        case "Tablet": 700
+        case "Mac": 2560
+        default: .infinity
+        }
+    }
+
+    private var previewCanvas: some View {
+        ZStack {
+            Color(hex: "#F5F6F2")
+            Button("\(label.isEmpty ? "Get started" : label)  →") {}
+                .font(.system(size: fontSize, weight: .bold))
+                .foregroundStyle(Color(hex: "#111827"))
+                .padding(.horizontal, 24).padding(.vertical, 12)
+                .background(Color(hex: color), in: RoundedRectangle(cornerRadius: radius))
+        }
+    }
+
+    private var controlsPanel: some View {
+        SurfaceCard {
+            Text("Controls").font(.title3.weight(.bold))
+            TextField("Button label", text: $label).textFieldStyle(.roundedBorder)
+            Text("Color").font(.caption.weight(.semibold))
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 38))], spacing: 8) {
+                ForEach(DesignSystem.colors.indices, id: \.self) { index in
+                    let item = DesignSystem.colors[index]
+                    Button { color = item.hex } label: {
+                        Circle().fill(Color(hex: item.hex)).frame(width: 32, height: 32)
+                            .overlay(Circle().stroke(color == item.hex ? .primary : .clear, lineWidth: 2))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(item.name) \(item.hex)")
+                }
+            }
+            VStack(alignment: .leading) {
+                Text("Corner radius · \(Int(radius)) px")
+                Slider(value: $radius, in: 0...32, step: 1)
+            }
+            VStack(alignment: .leading) {
+                Text("Font size · \(Int(fontSize)) px")
+                Slider(value: $fontSize, in: 10...24, step: 1)
+            }
+            Picker("Preview size", selection: $device) {
+                ForEach(devices, id: \.self) { Text($0).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            if device == "Mac" {
+                Text("Mac display · 2560 × 1600 px")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Button("Reset") {
+                label = "Get started"
+                color = "#C6F36B"
+                radius = 12
+                fontSize = 14
+                device = "Desktop"
+            }
+            .buttonStyle(.bordered)
+        }
+    }
+
+    private var previewPanel: some View {
+        SurfaceCard {
+            Text("Preview").font(.title3.weight(.bold))
+            Group {
+                if device == "Mac" {
+                    previewCanvas.aspectRatio(2560.0 / 1600.0, contentMode: .fit)
+                } else {
+                    previewCanvas.frame(height: 220)
+                }
+            }
+            .frame(maxWidth: previewWidth)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            Picker("Code", selection: $codeLanguage) {
+                ForEach(languages, id: \.self) { Text($0).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            Text(code)
+                .font(.caption.monospaced())
+                .textSelection(.enabled)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(hex: "#111827"), in: RoundedRectangle(cornerRadius: 12))
+                .foregroundStyle(Color(hex: "#D4E6B5"))
+            CopyButton(value: code)
+        }
+    }
+
     var body: some View {
         PageScroll {
             PageHeader(eyebrow: "Customize", title: "Live playground", subtitle: "Adjust a button and copy the generated implementation.")
             HStack(alignment: .top, spacing: 18) {
-                SurfaceCard {
-                    Text("Controls").font(.title3.weight(.bold))
-                    TextField("Button label", text: $label).textFieldStyle(.roundedBorder)
-                    Text("Color").font(.caption.weight(.semibold))
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 38))], spacing: 8) {
-                        ForEach(Array(DesignSystem.colors.enumerated()), id: \.offset) { entry in
-                            let item = entry.element
-                            Button { color = item.hex } label: {
-                                Circle().fill(Color(hex: item.hex)).frame(width: 32, height: 32)
-                                    .overlay(Circle().stroke(color == item.hex ? .primary : .clear, lineWidth: 2))
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("\(item.name) \(item.hex)")
-                        }
-                    }
-                    VStack(alignment: .leading) {
-                        Text("Corner radius · \(Int(radius)) px")
-                        Slider(value: $radius, in: 0...32, step: 1)
-                    }
-                    VStack(alignment: .leading) {
-                        Text("Font size · \(Int(fontSize)) px")
-                        Slider(value: $fontSize, in: 10...24, step: 1)
-                    }
-                    Picker("Preview size", selection: $device) {
-                        ForEach(devices, id: \.self) { Text($0).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    Button("Reset") {
-                        label = "Get started"
-                        color = "#C6F36B"
-                        radius = 12
-                        fontSize = 14
-                        device = "Desktop"
-                    }
-                    .buttonStyle(.bordered)
-                }
-                SurfaceCard {
-                    Text("Preview").font(.title3.weight(.bold))
-                    ZStack {
-                        Color(hex: "#F5F6F2")
-                        Button("\(label.isEmpty ? "Get started" : label)  →") {}
-                            .font(.system(size: fontSize, weight: .bold))
-                            .foregroundStyle(Color(hex: "#111827"))
-                            .padding(.horizontal, 24).padding(.vertical, 12)
-                            .background(Color(hex: color), in: RoundedRectangle(cornerRadius: radius))
-                    }
-                    .frame(height: 220)
-                    .frame(maxWidth: device == "Mobile" ? 390 : device == "Tablet" ? 700 : .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
-                    Picker("Code", selection: $codeLanguage) {
-                        ForEach(languages, id: \.self) { Text($0).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    Text(code)
-                        .font(.caption.monospaced())
-                        .textSelection(.enabled)
-                        .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color(hex: "#111827"), in: RoundedRectangle(cornerRadius: 12))
-                        .foregroundStyle(Color(hex: "#D4E6B5"))
-                    CopyButton(value: code)
-                }
+                controlsPanel
+                previewPanel
             }
         }
     }
