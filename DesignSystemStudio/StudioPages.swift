@@ -38,8 +38,7 @@ struct PlaygroundPage: View {
             TextField("Button label", text: $label).textFieldStyle(.roundedBorder)
             Text("Color").font(.caption.weight(.semibold))
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 38))], spacing: 8) {
-                ForEach(Array(DesignSystem.colors.enumerated()), id: \.offset) { entry in
-                    let item = entry.element
+                ForEach(DesignSystem.colors, id: \.name) { item in
                     Button { color = item.hex } label: {
                         Circle().fill(Color(hex: item.hex)).frame(width: 32, height: 32)
                             .overlay(Circle().stroke(color == item.hex ? .primary : .clear, lineWidth: 2))
