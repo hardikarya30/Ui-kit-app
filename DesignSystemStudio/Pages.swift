@@ -114,6 +114,80 @@ struct DemoFormPage: View {
     }
 }
 
+private struct ChatMessage: Identifiable {
+    let id = UUID()
+    let text: String
+    let isUser: Bool
+}
+
+struct SupportChatView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft = ""
+    @State private var messages = [
+        ChatMessage(text: "Hi! What can we help you with in Design System Studio?", isUser: false)
+    ]
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(messages) { message in
+                            Text(message.text)
+                                .font(.subheadline)
+                                .padding(12)
+                                .foregroundStyle(message.isUser ? .white : Color(hex: "#344054"))
+                                .background(
+                                    message.isUser ? Color(hex: "#32288C") : Color(hex: "#F5F6F2"),
+                                    in: RoundedRectangle(cornerRadius: 14)
+                                )
+                                .frame(maxWidth: .infinity, alignment: message.isUser ? .trailing : .leading)
+                        }
+                    }
+                    .padding()
+                }
+                HStack(spacing: 10) {
+                    TextField("Write a message", text: $draft)
+                        .textFieldStyle(.roundedBorder)
+                        .onSubmit(sendMessage)
+                    Button(action: sendMessage) {
+                        Image(systemName: "paperplane.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .accessibilityLabel("Send message")
+                }
+                .padding()
+            }
+            .navigationTitle("Studio support")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                Text("Chat preview · no live agent connected")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 8)
+            }
+        }
+        .frame(minWidth: 340, minHeight: 400)
+    }
+
+    private func sendMessage() {
+        let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        messages.append(ChatMessage(text: text, isUser: true))
+        draft = ""
+        messages.append(ChatMessage(
+            text: "Thanks for reaching out. This demo chat is not connected to a live support agent yet.",
+            isUser: false
+        ))
+    }
+}
+
 struct BlogPage: View {
     private let posts = [
         ("3D UI component library", "Depth, perspective, and motion—without losing clarity.", "DESIGN"),
@@ -135,79 +209,6 @@ struct BlogPage: View {
                 }
             }
 
-            private struct ChatMessage: Identifiable {
-                let id = UUID()
-                let text: String
-                let isUser: Bool
-            }
-
-            struct SupportChatView: View {
-                @Environment(\.dismiss) private var dismiss
-                @State private var draft = ""
-                @State private var messages = [
-                    ChatMessage(text: "Hi! What can we help you with in Design System Studio?", isUser: false)
-                ]
-
-                var body: some View {
-                    NavigationStack {
-                        VStack(spacing: 0) {
-                            ScrollView {
-                                VStack(alignment: .leading, spacing: 12) {
-                                    ForEach(messages) { message in
-                                        Text(message.text)
-                                            .font(.subheadline)
-                                            .padding(12)
-                                            .foregroundStyle(message.isUser ? .white : Color(hex: "#344054"))
-                                            .background(
-                                                message.isUser ? Color(hex: "#32288C") : Color(hex: "#F5F6F2"),
-                                                in: RoundedRectangle(cornerRadius: 14)
-                                            )
-                                            .frame(maxWidth: .infinity, alignment: message.isUser ? .trailing : .leading)
-                                    }
-                                }
-                                .padding()
-                            }
-                            HStack(spacing: 10) {
-                                TextField("Write a message", text: $draft)
-                                    .textFieldStyle(.roundedBorder)
-                                    .onSubmit(sendMessage)
-                                Button(action: sendMessage) {
-                                    Image(systemName: "paperplane.fill")
-                                }
-                                .buttonStyle(.borderedProminent)
-                                .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                                .accessibilityLabel("Send message")
-                            }
-                            .padding()
-                        }
-                        .navigationTitle("Studio support")
-                        .toolbar {
-                            ToolbarItem(placement: .confirmationAction) {
-                                Button("Done") { dismiss() }
-                            }
-                        }
-                        .safeAreaInset(edge: .bottom) {
-                            Text("Chat preview · no live agent connected")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .frame(maxWidth: .infinity)
-                                .padding(.bottom, 8)
-                        }
-                    }
-                    .frame(minWidth: 340, minHeight: 400)
-                }
-
-                private func sendMessage() {
-                    let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard !text.isEmpty else { return }
-                    messages.append(ChatMessage(text: text, isUser: true))
-                    draft = ""
-                    messages.append(ChatMessage(
-                        text: "Thanks for reaching out. This demo chat is not connected to a live support agent yet.",
-                        isUser: false
-                    ))
-                }
-            }
         }
     }
 }
