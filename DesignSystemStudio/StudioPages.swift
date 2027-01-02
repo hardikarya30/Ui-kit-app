@@ -9,7 +9,7 @@ struct PlaygroundPage: View {
     @State private var codeLanguage = "HTML"
 
     private let languages = ["HTML", "Tailwind CSS", "JavaScript"]
-    private let devices = ["Mobile", "Tablet", "Desktop"]
+    private let devices = ["Mobile", "Tablet", "Desktop", "Mac"]
 
     private var code: String {
         switch codeLanguage {
@@ -26,7 +26,19 @@ struct PlaygroundPage: View {
         switch device {
         case "Mobile": 390
         case "Tablet": 700
+        case "Mac": 2560
         default: .infinity
+        }
+    }
+
+    private var previewCanvas: some View {
+        ZStack {
+            Color(hex: "#F5F6F2")
+            Button("\(label.isEmpty ? "Get started" : label)  →") {}
+                .font(.system(size: fontSize, weight: .bold))
+                .foregroundStyle(Color(hex: "#111827"))
+                .padding(.horizontal, 24).padding(.vertical, 12)
+                .background(Color(hex: color), in: RoundedRectangle(cornerRadius: radius))
         }
     }
 
@@ -58,6 +70,11 @@ struct PlaygroundPage: View {
                 ForEach(devices, id: \.self) { Text($0).tag($0) }
             }
             .pickerStyle(.segmented)
+            if device == "Mac" {
+                Text("Mac display · 2560 × 1600 px")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             Button("Reset") {
                 label = "Get started"
                 color = "#C6F36B"
@@ -72,15 +89,13 @@ struct PlaygroundPage: View {
     private var previewPanel: some View {
         SurfaceCard {
             Text("Preview").font(.title3.weight(.bold))
-            ZStack {
-                Color(hex: "#F5F6F2")
-                Button("\(label.isEmpty ? "Get started" : label)  →") {}
-                    .font(.system(size: fontSize, weight: .bold))
-                    .foregroundStyle(Color(hex: "#111827"))
-                    .padding(.horizontal, 24).padding(.vertical, 12)
-                    .background(Color(hex: color), in: RoundedRectangle(cornerRadius: radius))
+            Group {
+                if device == "Mac" {
+                    previewCanvas.aspectRatio(2560.0 / 1600.0, contentMode: .fit)
+                } else {
+                    previewCanvas.frame(height: 220)
+                }
             }
-            .frame(height: 220)
             .frame(maxWidth: previewWidth)
             .clipShape(RoundedRectangle(cornerRadius: 14))
             Picker("Code", selection: $codeLanguage) {
